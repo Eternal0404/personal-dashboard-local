@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Personal Dashboard</h1>
+        <button id="theme-toggle">Toggle Theme</button>
+    </header>
+    <nav>
+        <button class="tab-button active" data-tab="notes">Notes</button>
+        <button class="tab-button" data-tab="todos">To-Dos</button>
+        <button class="tab-button" data-tab="monitor">Monitor</button>
+        <button class="tab-button" data-tab="quotes">Quotes</button>
+    </nav>
+    <main>
+        <section id="notes" class="tab-content active">
+            <h2>Notes</h2>
+            <div id="notes-list"></div>
+            <form id="note-form">
+                <input type="text" id="note-title" placeholder="Title" required>
+                <textarea id="note-content" placeholder="Content" required></textarea>
+                <button type="submit">Add Note</button>
+            </form>
+        </section>
+        <section id="todos" class="tab-content">
+            <h2>To-Do List</h2>
+            <div id="todos-list"></div>
+            <form id="todo-form">
+                <input type="text" id="todo-content" placeholder="New task" required>
+                <button type="submit">Add Task</button>
+            </form>
+            <div id="filter-buttons">
+                <button data-filter="all">All</button>
+                <button data-filter="pending">Pending</button>
+                <button data-filter="completed">Completed</button>
+            </div>
+        </section>
+        <section id="monitor" class="tab-content">
+            <h2>System Monitor</h2>
+            <div id="monitor-data">
+                <div class="metric">
+                    <label>CPU Usage:</label>
+                    <div class="bar"><div class="fill" id="cpu-bar"></div></div>
+                    <span id="cpu-percent">0%</span>
+                </div>
+                <div class="metric">
+                    <label>RAM Usage:</label>
+                    <div class="bar"><div class="fill" id="ram-bar"></div></div>
+                    <span id="ram-percent">0%</span>
+                </div>
+                <div class="metric">
+                    <label>Disk Usage:</label>
+                    <div class="bar"><div class="fill" id="disk-bar"></div></div>
+                    <span id="disk-percent">0%</span>
+                </div>
+            </div>
+        </section>
+        <section id="quotes" class="tab-content">
+            <h2>Daily Quote</h2>
+            <blockquote id="quote-text">Loading...</blockquote>
+        </section>
+    </main>
+    <script src="js/main.js"></script>
+    <script src="js/notes.js"></script>
+    <script src="js/todos.js"></script>
+    <script src="js/monitor.js"></script>
+    <script src="js/quotes.js"></script>
+    <script src="js/theme.js"></script>
+</body>
+</html>
